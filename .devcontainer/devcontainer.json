@@ -5,27 +5,13 @@
     "gpu": "optional"
   },
   "features": {
-    "ghcr.io/devcontainers/features/git:1": {
-      "version": "latest"
-    },
-    "ghcr.io/devcontainers/features/python:1": {
-      "version": "3.13",
-      "installTools": true
-    },
     "ghcr.io/jsburckhardt/devcontainer-features/ruff:1": {},
-    "ghcr.io/devcontainers-extra/features/mypy:2": {
-      "version": "latest"
-    },
-    "ghcr.io/devcontainers-extra/features/poetry:2": {
-      "version": "latest"
-    },
-    "ghcr.io/devcontainers/features/nvidia-cuda:3.0.0": {
-    }
+    "ghcr.io/devcontainers/features/nvidia-cuda:3.0.0": {}
   },
   "customizations": {
     "vscode": {
       "settings": {
-        "python.defaultInterpreterPath": "/usr/local/python/current/bin/python"
+        "python.defaultInterpreterPath": "${containerWorkspaceFolder}/.venv/bin/python"
       },
       "extensions": [
         "ms-python.python",
@@ -38,7 +24,7 @@
   },
   "postCreateCommand": "bash ./.devcontainer/post-create.sh",
   "remoteUser": "vscode",
-    "runArgs": [
+  "runArgs": [
     "--gpus",
     "all"
   ]
