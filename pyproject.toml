@@ -26,8 +26,9 @@ dependencies = [
     "xgboost>=3.4.0",
 ]
 
-[project.scripts]
-boobsting = "boobsting:main"
+[tool.uv]
+package = false
+
 
 [build-system]
 requires = ["uv_build>=0.12.4,<0.13.0"]
